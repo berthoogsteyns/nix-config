@@ -57,7 +57,7 @@
             zstyle ':completion:*:*:docker:*' option-stacking yes
             zstyle ':completion:*:*:docker-*:*' option-stacking yes
 
-            (( $+commands[docker] )) && source <(docker completion zsh)
+            (( $+commands[docker] )) && source <(docker completion zsh 2>/dev/null)
 
             bindkey "\e[1;5C" forward-word         # Ctrl+right
             bindkey "\e[1;5D" backward-word        # Ctrl+left
