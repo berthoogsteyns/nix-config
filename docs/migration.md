@@ -14,7 +14,8 @@ Architectural decisions with real trade-offs are in `docs/adr/`; this file holds
 
 | Topic | Decision |
 | --- | --- |
-| Mac | nix-darwin + home-manager as a module. Runs **Lix**; `nix.package = pkgs.lix` keeps nix-darwin from installing CppNix over it. |
+| Nix implementation | Mainline Nix on both Machines. The Mac was bootstrapped with the Lix installer (nix-darwin's recommendation, for its uninstaller); nix-darwin then manages mainline Nix by default. |
+| Mac | nix-darwin + home-manager as a module. |
 | Work laptop | Stays Fedora (KDE); standalone home-manager manages CLI tools and config only (ADR 0001). |
 | Repo | Normal git repo at `~/nix-config` on every Machine (Linked Dotfiles depend on that path, ADR 0003). |
 | Layout | Copied from n3rsti/nix-config, plus `darwinModules` (ADR 0002). No CI, sops, comin or remote builders. |
@@ -55,7 +56,8 @@ Architectural decisions with real trade-offs are in `docs/adr/`; this file holds
 
 One-off actions outside the flake, done by hand during the switch:
 
-- Reinstalled Nix as Lix (old Determinate-installed Nix 2.20.5 had lost its `_nixbld` users).
+- Reinstalled Nix with the Lix installer (old Determinate-installed Nix 2.20.5 had lost its `_nixbld` users).
+  The first switch briefly pinned `nix.package = pkgs.lix`; that was reverted so nix-darwin runs mainline Nix.
 - Moved `~/.gitconfig` → `~/.gitconfig.old` (it would override the generated `~/.config/git/config`).
 - `make switch` renamed these to `*.backup`:
   `~/.zshrc`, `~/.zshenv`, `~/.zprofile`, `~/.ssh/config`, `~/.config/{nvim,zellij,opencode,starship.toml}`,

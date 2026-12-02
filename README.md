@@ -18,8 +18,9 @@ make update   # bump flake.lock
 ## Bootstrap: Mac
 
 1. Remove any existing Nix install (e.g. `/nix/nix-installer uninstall` for a Determinate-installed one)
-2. Install Lix: `curl -sSf -L https://install.lix.systems/lix | sh -s -- install`, then open a new terminal.
-   nix-darwin keeps Lix as the Nix package (`modules/features/system/nix.nix`).
+2. Bootstrap Nix with the Lix installer (nix-darwin recommends it because it ships an uninstaller):
+   `curl -sSf -L https://install.lix.systems/lix | sh -s -- install`, then open a new terminal.
+   The installer only bootstraps: the first `make switch` replaces it with mainline Nix, nix-darwin's default.
 3. `mv ~/.gitconfig ~/.gitconfig.old`: it would override the generated `~/.config/git/config`
 4. `cd ~/nix-config && make switch` from a real terminal (sudo needs a TTY, so not via an agent's `!`). If nix-darwin refuses to overwrite `/etc/zshrc`, `/etc/bashrc` etc.,
    do what its error says: `sudo mv /etc/<file> /etc/<file>.before-nix-darwin`, then retry.
@@ -32,7 +33,8 @@ make update   # bump flake.lock
 
 ## Bootstrap: Fedora (work)
 
-1. Install Lix (same as the Mac): `curl -sSf -L https://install.lix.systems/lix | sh -s -- install`, then open a new terminal
+1. Install mainline Nix: `curl -L https://nixos.org/nix/install | sh -s -- --daemon`, then open a new terminal
+   (standalone home-manager doesn't manage Nix itself, so the installer decides which Nix runs here)
 2. `git clone <this repo> ~/nix-config`
 3. `mv ~/.gitconfig ~/.gitconfig.old && mv ~/.zshrc ~/.zshrc.old && mv ~/.zshenv ~/.zshenv.old`
 4. `cd ~/nix-config && make switch`
