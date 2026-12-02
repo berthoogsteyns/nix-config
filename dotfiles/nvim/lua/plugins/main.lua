@@ -1,0 +1,371 @@
+-- TODO: split up config in different files
+return {
+  { "imsnif/kdl.vim" },
+  { "prisma/vim-prisma" },
+  -- tsgo (TS 7) drops baseUrl/node10 resolution; keep mason-lspconfig from auto-enabling it next to vtsls
+  { "neovim/nvim-lspconfig", opts = { servers = { tsgo = { enabled = false } } } },
+  {
+    "folke/zen-mode.nvim",
+    cmd = "ZenMode",
+    opts = {
+      plugins = {
+        alacritty = {
+          enabled = true,
+          font = "14",
+        },
+      },
+    },
+  },
+  {
+    "max397574/better-escape.nvim",
+    config = function()
+      require("better_escape").setup()
+    end,
+  },
+  -- change trouble config
+  {
+    "folke/trouble.nvim",
+    -- opts will be merged with the parent spec
+    opts = { use_diagnostic_signs = true },
+  },
+
+  -- disable trouble
+  { "folke/trouble.nvim", enabled = true },
+
+  -- add symbols-outline
+  {
+    "simrat39/symbols-outline.nvim",
+    cmd = "SymbolsOutline",
+    keys = { { "<leader>cs", "<cmd>SymbolsOutline<cr>", desc = "Symbols Outline" } },
+    config = true,
+  },
+
+  -- change some telescope options and a keymap to browse plugin files
+  {
+    "nvim-telescope/telescope.nvim",
+    keys = {
+      -- add a keymap to browse plugin files
+      -- stylua: ignore
+      {
+        "<leader>fp",
+        function() require("telescope.builtin").find_files({ cwd = require("lazy.core.config").options.root }) end,
+        desc = "Find Plugin File",
+      },
+    },
+    -- change some options
+    opts = {
+      defaults = {
+        layout_strategy = "horizontal",
+        layout_config = { prompt_position = "top" },
+        sorting_strategy = "ascending",
+        winblend = 0,
+      },
+    },
+  },
+
+  -- add telescope-fzf-native
+  {
+    "telescope.nvim",
+    dependencies = {
+      "nvim-telescope/telescope-fzf-native.nvim",
+      build = "make",
+      config = function()
+        require("telescope").load_extension("fzf")
+      end,
+    },
+  },
+
+  -- add pyright to lspconfig with workspace configuration
+  -- {
+  --   "neovim/nvim-lspconfig",
+  --   ---@class PluginLspOpts
+  --   opts = {
+  --     ---@type lspconfig.options
+  --     servers = {
+  --       -- pyright will be automatically installed with mason and loaded with lspconfig
+  --       pyright = {
+  --         cmd = function()
+  --           local cmd = { "pyright-langserver", "--stdio" }
+  --           print("[pyright_lsp] Using command: " .. vim.inspect(cmd))
+  --           return cmd
+  --         end,
+  --         settings = {
+  --           python = {
+  --             analysis = {
+  --               -- Enhanced workspace configuration for uv monorepo
+  --               autoSearchPaths = true,
+  --               useLibraryCodeForTypes = true,
+  --               typeCheckingMode = "basic", -- Match pyrightconfig.json setting
+  --               autoImportCompletions = true,
+  --               diagnosticMode = "workspace", -- Analyze entire workspace
+  --               -- Enable verbose output for debugging import resolution
+  --               verboseOutput = true, -- Match pyrightconfig.json setting
+  --               -- Additional paths for uv workspace dependencies
+  --               extraPaths = {
+  --                 "packages",
+  --                 "packages/shared",
+  --                 "packages/cli",
+  --                 "packages/ansible_runner",
+  --                 "packages/keycloak",
+  --                 "packages/ui",
+  --               },
+  --               indexing = true,
+  --             },
+  --           },
+  --         },
+  --         on_init = function(client, initialize_result)
+  --           print("[pyright_lsp] Server initialized with client ID: " .. client.id)
+  --           print("[pyright_lsp] Server capabilities: " .. vim.inspect(client.server_capabilities))
+  --           print("[pyright_lsp] Initialize result: " .. vim.inspect(initialize_result))
+  --         end,
+  --         on_exit = function(code, signal, client_id)
+  --           print("[pyright_lsp] Server exited with code: " .. (code or "unknown"))
+  --           print("[pyright_lsp] Signal: " .. (signal or "none"))
+  --           print("[pyright_lsp] Client ID: " .. (client_id or "unknown"))
+  --         end,
+  --         on_attach = function(client, bufnr)
+  --           local bufname = vim.api.nvim_buf_get_name(bufnr)
+  --           local filetype = vim.api.nvim_buf_get_option(bufnr, "filetype")
+  --           print("[pyright_lsp] Successfully attached to buffer " .. bufnr)
+  --           print("[pyright_lsp] File: " .. bufname)
+  --           print("[pyright_lsp] Filetype: " .. filetype)
+  --           print("[pyright_lsp] Client name: " .. client.name)
+  --           print("[pyright_lsp] Root dir: " .. (client.config.root_dir or "unknown"))
+  --         end,
+  --         root_dir = function(fname)
+  --           local util = require("lspconfig.util")
+  --
+  --           -- Handle case where fname might be a buffer number
+  --           local filename
+  --           if type(fname) == "number" then
+  --             filename = vim.api.nvim_buf_get_name(fname)
+  --             print("[pyright_lsp] Got buffer number: " .. fname .. ", filename: " .. filename)
+  --           else
+  --             filename = fname
+  --             print("[pyright_lsp] Got filename: " .. filename)
+  --           end
+  --
+  --           -- Check if file extension is .py
+  --           local is_python = filename:match("%.py$") ~= nil
+  --
+  --           print("[pyright_lsp] Searching for root dir for: " .. filename)
+  --           print("[pyright_lsp] Is Python file: " .. tostring(is_python))
+  --
+  --           -- Only proceed if this is a Python file
+  --           if not is_python then
+  --             print("[pyright_lsp] Not a Python file, skipping attachment")
+  --             return nil
+  --           end
+  --
+  --           -- Try multiple Python project indicators in order of preference
+  --           local root_patterns = {
+  --             "uv.lock", -- uv projects
+  --             "pyproject.toml", -- Modern Python projects
+  --             "requirements.txt", -- Traditional pip projects
+  --             "setup.py", -- Setuptools projects
+  --             "setup.cfg", -- Alternative setup configuration
+  --             "Pipfile", -- Pipenv projects
+  --             "poetry.lock", -- Poetry projects
+  --             ".git", -- Git repository root
+  --           }
+  --
+  --           local root_finder = util.root_pattern(unpack(root_patterns))
+  --           local root = root_finder(filename)
+  --
+  --           if root then
+  --             print("[pyright_lsp] Found root directory: " .. root)
+  --             return root
+  --           else
+  --             -- Fallback to current directory
+  --             local fallback = vim.fn.getcwd()
+  --             print("[pyright_lsp] No project root found, using fallback: " .. fallback)
+  --             return fallback
+  --           end
+  --         end,
+  --         capabilities = {
+  --           textDocument = {
+  --             completion = {
+  --               completionItem = {
+  --                 snippetSupport = true,
+  --                 resolveSupport = {
+  --                   properties = { "documentation", "detail", "additionalTextEdits" },
+  --                 },
+  --               },
+  --             },
+  --           },
+  --           workspace = {
+  --             workspaceSymbol = {
+  --               symbolKind = {
+  --                 valueSet = {},
+  --               },
+  --             },
+  --             -- Enable workspace folder support for monorepos
+  --             workspaceFolders = true,
+  --           },
+  --         },
+  --         -- Additional settings for uv monorepo support
+  --         -- on_new_config = function(new_config, new_root_dir)
+  --         --   -- Dynamic configuration based on workspace structure
+  --         --   if new_root_dir then
+  --         --     -- Add common uv workspace patterns to extraPaths
+  --         --     local potential_paths = {
+  --         --       new_root_dir .. "/packages",
+  --         --       new_root_dir .. "/packages/shared",
+  --         --       new_root_dir .. "/packages/cli",
+  --         --       new_root_dir .. "/packages/ansible_runner",
+  --         --       new_root_dir .. "/packages/keycloak",
+  --         --       new_root_dir .. "/packages/ui",
+  --         --       new_root_dir .. "/src",
+  --         --       new_root_dir .. "/libs",
+  --         --       new_root_dir .. "/apps",
+  --         --     }
+  --         --
+  --         --     local extra_paths = { "packages" }
+  --         --     for _, path in ipairs(potential_paths) do
+  --         --       if vim.fn.isdirectory(path) == 1 then
+  --         --         table.insert(extra_paths, path)
+  --         --       end
+  --         --     end
+  --         --
+  --         --     -- Always include the base paths for the workspace
+  --         --     for _, pkg_dir in ipairs({
+  --         --       "packages/shared",
+  --         --       "packages/cli",
+  --         --       "packages/ansible_runner",
+  --         --       "packages/keycloak",
+  --         --       "packages/ui",
+  --         --     }) do
+  --         --       if vim.fn.isdirectory(new_root_dir .. "/" .. pkg_dir) == 1 then
+  --         --         table.insert(extra_paths, pkg_dir)
+  --         --       end
+  --         --     end
+  --         --
+  --         --     new_config.settings.python.analysis.extraPaths = extra_paths
+  --         --   end
+  --         -- end,
+  --       },
+  --     },
+  --   },
+  -- },
+
+  -- add tsserver and setup with typescript.nvim instead of lspconfig
+  -- {
+  --   "neovim/nvim-lspconfig",
+  --   dependencies = {
+  --     "jose-elias-alvarez/typescript.nvim",
+  --     init = function()
+  --       require("lazyvim.util").on_attach(function(_, buffer)
+  --         -- stylua: ignore
+  --         vim.keymap.set( "n", "<leader>co", "TypescriptOrganizeImports", { buffer = buffer, desc = "Organize Imports" })
+  --         vim.keymap.set("n", "<leader>cR", "TypescriptRenameFile", { desc = "Rename File", buffer = buffer })
+  --       end)
+  --     end,
+  --   },
+  --   ---@class PluginLspOpts
+  --   opts = {
+  --     ---@type lspconfig.options
+  --     servers = {
+  --       -- tsserver will be automatically installed with mason and loaded with lspconfig
+  --       tsserver = {},
+  --     },
+  --     -- you can do any additional lsp server setup here
+  --     -- return true if you don't want this server to be setup with lspconfig
+  --     ---@type table<string, fun(server:string, opts:_.lspconfig.options):boolean?>
+  --     setup = {
+  --       -- example to setup with typescript.nvim
+  --       tsserver = function(_, opts)
+  --         require("typescript").setup({ server = opts })
+  --         return true
+  --       end,
+  --       -- Specify * to use this function as a fallback for any server
+  --       -- ["*"] = function(server, opts) end,
+  --     },
+  --   },
+  -- },
+
+  -- for typescript, LazyVim also includes extra specs to properly setup lspconfig,
+  -- treesitter, mason and typescript.nvim. So instead of the above, you can use:
+
+  -- add more treesitter parsers
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = {
+      ensure_installed = {
+        "bash",
+        "html",
+        "javascript",
+        "json",
+        "lua",
+        "markdown",
+        "markdown_inline",
+        "python",
+        "query",
+        "regex",
+        "tsx",
+        "typescript",
+        "vim",
+        "yaml",
+      },
+    },
+  },
+
+  -- since `vim.tbl_deep_extend`, can only merge tables and not lists, the code above
+  -- would overwrite `ensure_installed` with the new value.
+  -- If you'd rather extend the default config, use the code below instead:
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = function(_, opts)
+      -- add tsx and treesitter
+      vim.list_extend(opts.ensure_installed, {
+        "tsx",
+        "typescript",
+      })
+    end,
+  },
+
+  -- the opts function can also be used to change the default opts:
+  {
+    "nvim-lualine/lualine.nvim",
+    event = "VeryLazy",
+    opts = function(_, opts)
+      table.insert(opts.sections.lualine_x, "😄")
+    end,
+  },
+
+  -- or you can return new options to override all the defaults
+  -- {
+  --   "nvim-lualine/lualine.nvim",
+  --   event = "VeryLazy",
+  --   opts = function()
+  --     return {
+  --       --[[add your custom lualine config here]]
+  --     }
+  --   end,
+  -- },
+
+  -- add any tools you want to have installed below
+  {
+    "mason-org/mason.nvim",
+    opts = {
+      ensure_installed = {
+        "stylua",
+        "shellcheck",
+        "shfmt",
+        "flake8",
+      },
+    },
+  },
+
+  -- {
+  --   "m4xshen/hardtime.nvim",
+  --   lazy = false,
+  --   dependencies = { "MunifTanjim/nui.nvim" },
+  --   opts = {},
+  -- },
+  {
+    "chentoast/marks.nvim",
+    event = "VeryLazy",
+    opts = {},
+  },
+  -- { "serhez/bento.nvim", opts = {} },
+}

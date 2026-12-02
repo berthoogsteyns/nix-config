@@ -1,0 +1,73 @@
+layout {
+    default_tab_template {
+        children
+        pane size=1 borderless=true {
+            plugin location="zjstatus" {
+                // Cyberdream theme
+                color_fg "#ffffff"
+                color_bg "#16181a"
+                color_black "#3c4048"
+                color_red "#ff6e5e"
+                color_green "#5eff6c"
+                color_yellow "#f1ff5e"
+                color_blue "#5ea1ff"
+                color_magenta "#bd5eff"
+                color_cyan "#5ef1ff"
+                color_white "#ffffff"
+                
+                format_left   "{mode}#[bg=$bg] {tabs}"
+                format_center ""
+                format_right  "{pipe_zjstatus_hints}{datetime}#[bg=$bg,fg=$cyan,bold] {session} "
+                format_space  ""
+
+                pipe_zjstatus_hints_format "#[bg=$black,fg=$cyan,bold] {output} "
+
+                border_enabled  "false"
+                border_char     "─"
+                border_format   "#[fg=$black]{char}"
+                border_position "top"
+
+                hide_frame_for_single_pane "true"
+
+                mode_locked      "#[bg=$red,fg=$bg,bold]  LOCK "
+                mode_normal      "#[bg=$yellow,fg=$bg,bold]  NORMAL "
+                mode_resize      "#[bg=$red,fg=$bg,bold]  RESIZE "
+                mode_pane        "#[bg=$blue,fg=$bg,bold]  PANE"
+                mode_move        "#[bg=$cyan,fg=$bg,bold]  MOVE "
+                mode_tab         "#[bg=$magenta,fg=$bg,bold]  TAB "
+                mode_scroll      "#[bg=$white,fg=$bg,bold]  SCROLL "
+                mode_search      "#[bg=$yellow,fg=$bg,bold]  SEARCH "
+                mode_entersearch "#[bg=$yellow,fg=$bg,bold]  ENTER SEARCH "
+                mode_renametab   "#[bg=$green,fg=$bg,bold]  RENAME TAB "
+                mode_renamepane  "#[bg=$green,fg=$bg,bold]  RENAME PANE "
+                mode_session     "#[bg=$red,fg=$bg,bold]  SESSION "
+                mode_tmux        "#[bg=$white,fg=$bg,bold]  TMUX "
+
+                tab_active              "#[bg=$green,fg=$bg,bold] {index} {name} "
+                tab_active_fullscreen   "#[bg=$green,fg=$bg,bold] {fullscreen_indicator} {index} {name} "
+                tab_active_sync         "#[bg=$green,fg=$bg,bold] {sync_indicator} {index} {name} "
+
+                tab_normal              "#[fg=$black,bold] {index} {name} "
+                tab_normal_fullscreen   "#[fg=$black,bold] {fullscreen_indicator} {index} {name} "
+                tab_normal_sync         "#[fg=$black,bold] {sync_indicator} {index} {name} "
+
+                tab_separator " "
+
+                tab_sync_indicator       "󰓦"
+                tab_fullscreen_indicator "󰊓"
+                tab_floating_indicator   "⬚"
+
+                tab_rename              "#[bg=$blue,fg=$bg,bold] {index} {name} {floating_indicator} "
+
+                tab_display_count         "9"
+                tab_truncate_start_format "#[fg=$yellow]  +{count}  "
+                tab_truncate_end_format   "#[fg=$yellow]   +{count} "
+
+                datetime        "#[fg=$fg,bold] {format} "
+                datetime_format "%d %b %H:%M"
+                datetime_timezone "Europe/Brussels"
+            }
+        }
+    }
+    tab name=""
+}

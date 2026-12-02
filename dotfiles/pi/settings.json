@@ -1,0 +1,63 @@
+{
+  "lastChangelogVersion": "1.5.2",
+  "hideThinkingBlock": false,
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-6-sol",
+  "defaultThinkingLevel": "medium",
+  "packages": [
+    "npm:pi-subagents",
+    "npm:pi-web-access",
+    "npm:pi-mcp-adapter",
+    "git:github.com/DietrichGebert/ponytail",
+    "npm:pi-notify"
+  ],
+  "subagents": {
+    "agentOverrides": {
+      "context-builder": {
+        "model": "openai-codex/gpt-6-luna",
+        "thinking": "high"
+      },
+      "delegate": {
+        "model": "openai-codex/gpt-6-luna",
+        "thinking": "high"
+      },
+      "oracle": {
+        "model": "openai-codex/gpt-6-sol",
+        "thinking": "high"
+      },
+      "oracle-executor": {
+        "model": "openai-codex/gpt-6-sol",
+        "thinking": "high"
+      },
+      "planner": {
+        "model": "openai-codex/gpt-6-sol",
+        "thinking": "high"
+      },
+      "researcher": {
+        "model": "openai-codex/gpt-6-sol",
+        "thinking": "high"
+      },
+      "reviewer": {
+        "model": "openai-codex/gpt-6-sol",
+        "thinking": "high"
+      },
+      "scout": {
+        "model": "openai-codex/gpt-6-luna",
+        "thinking": "high"
+      },
+      "worker": {
+        "model": "openai-codex/gpt-6-sol",
+        "thinking": "medium"
+      }
+    }
+  },
+  "theme": "dark",
+  "extensions": [
+    "-builtin:mcp"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.84.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.46.0",
+    "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.0"
+  }
+}

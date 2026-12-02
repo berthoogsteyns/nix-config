@@ -1,0 +1,52 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": true,
+  "model": "openai/gpt-5.4-mini",
+  "small_model": "openai/gpt-5.1-codex-mini", // title gen, lightweight tasks
+  "agent": {
+    "plan": {
+      "model": "openai/gpt-5.5",
+      "permission": {
+        "task": "ask",
+        "edit": "deny",
+        "skill": "allow"
+      }
+    },
+    "build": {
+      "model": "openai/gpt-5.4-mini",
+      "permission": {
+        "task": "ask",
+        "edit": "allow",
+        "skill": "allow"
+      }
+    }
+  },
+  "tui": {
+    "scroll_speed": 3,
+    "scroll_acceleration": {
+      "enabled": true
+    }
+  },
+  "permission": {
+    // Require confirmation for behavior that can execute or mutate
+    "task": "ask",
+    "edit": "ask",
+    "skill": "allow",
+    // .env reads without prompts
+    "read": {
+      ".env": "ask",
+      ".env.*": "ask",
+      ".env-*": "ask"
+    },
+    "external_directory": "ask",
+    // Only deny the truly catastrophic - everything else just runs
+    "bash": {
+      "sudo *": "deny",
+      "rm -rf /": "deny",
+      "rm -rf /*": "deny",
+      "rm -rf ~": "deny",
+      "rm -rf ~/*": "deny",
+      ":(){:|:&};:": "deny" // fork bomb, just in case
+    }
+  }
+}
