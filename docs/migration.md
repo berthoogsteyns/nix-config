@@ -66,7 +66,7 @@ One-off actions outside the flake, done by hand during the switch:
 - Deleted `~/.atuin`, `~/.hammerspoon`, `~/.config/{aerospace,alacritty,wezterm,kitty,helix,yabai,skhd,karabiner,fish}`.
 - Homebrew: uninstalled every formula from `brew leaves` (and orphans they left), yabai, skhd;
   casks aerospace (and untapped `nikitabobko/tap`), alacritty, hammerspoon, wezterm, `font-caskaydia-cove-nerd-font`, `font-inconsolata`.
-- Still installed, not yet decided: formulae `sketchybar`, `spicetify-cli`, `unrar` (from untrusted taps, so `brew leaves` hid them).
+- Then also `sketchybar`, `spicetify-cli`, `unrar` (from untrusted taps, so `brew leaves` had hidden them). No formulae remain.
 
 ## Still to do
 
