@@ -28,6 +28,7 @@
         "stats"
         "temurin"
         "vorssaint"
+        "jellyfin-media-player"
       ];
     };
   };
