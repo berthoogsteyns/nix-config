@@ -18,6 +18,7 @@
 
     hardware.bluetooth.enable = true;
     services.fwupd.enable = true;
+    services.printing.enable = true;
 
     programs.firefox.enable = true;
   };

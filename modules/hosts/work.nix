@@ -15,6 +15,22 @@
 
           boot.loader.systemd-boot.enable = true;
           boot.loader.efi.canTouchEfiVariables = true;
+          # the installer picked it for this laptop's hardware
+          boot.kernelPackages = pkgs.linuxPackages_latest;
+
+          # for deploys from the Mac (README); ~/.ssh/authorized_keys on the laptop is still honoured
+          services.openssh = {
+            enable = true;
+            settings = {
+              PasswordAuthentication = false;
+              KbdInteractiveAuthentication = false;
+              PermitRootLogin = "no";
+            };
+          };
+          users.users.berthoogsteyns.openssh.authorizedKeys.keys = [
+            # 1Password "Private" key
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGHKeTpCheNmG2SA5LwLN7oVaS8M+rJdB+YILPgmwSnb"
+          ];
 
           # lid close sleeps, then hibernates so the disk key leaves RAM; needs the encrypted swap (README).
           # Plasma handles the lid itself while logged in: set its sleep mode to "Standby, then hibernate"
