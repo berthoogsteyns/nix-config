@@ -16,6 +16,11 @@
           boot.loader.systemd-boot.enable = true;
           boot.loader.efi.canTouchEfiVariables = true;
 
+          # lid close sleeps, then hibernates so the disk key leaves RAM; needs the encrypted swap (README).
+          # Plasma handles the lid itself while logged in: set its sleep mode to "Standby, then hibernate"
+          services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
+          systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
+
           # the installer creates this user with its password; mutableUsers (default) keeps that password
           users.users.berthoogsteyns = {
             isNormalUser = true;

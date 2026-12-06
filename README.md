@@ -37,11 +37,20 @@ make update   # bump flake.lock
 2. Boot the NixOS graphical installer (KDE Plasma ISO), match the release to `system.stateVersion` in
    `modules/hosts/work.nix`, and install with:
    - user `berthoogsteyns` (the config expects that name; its password stays the one set here)
-   - full-disk encryption if work requires it
+   - partitioning: **Erase disk**, **Swap (with Hibernate)**, **Encrypt system** (root and swap share the passphrase)
    - whatever desktop the installer offers: the first switch replaces it with this config
 3. Note the keyboard layout, time zone and locale from `/etc/nixos/configuration.nix` and put any that differ from
    the defaults into `modules/hosts/work.nix` (it sets `Europe/Brussels` and leaves the rest at NixOS defaults).
-4. `nix-shell -p git --run 'git clone <this repo> ~/nix-config'`
+4. `nix-shell -p git --run 'git clone https://github.com/berthoogsteyns/nix-config.git ~/nix-config'`
 5. `nixos-generate-config --show-hardware-config > ~/nix-config/modules/hosts/_work-hardware.nix`
-   (replaces the placeholder; includes the LUKS device if you encrypted), then commit it.
+   (replaces the placeholder). It includes root's LUKS device but not swap's, so add these to it before the closing `}`:
+   - the swap line from `/etc/nixos/configuration.nix`: `boot.initrd.luks.devices."luks-<uuid>".device = "/dev/disk/by-uuid/<uuid>";`.
+     Skip its `keyFile` and `boot.initrd.secrets` lines: they would put the swap key in the initrd on the unencrypted
+     boot partition. systemd's boot stage reuses the root passphrase for swap, so you still type it once.
+   - `boot.resumeDevice = "<the device path in swapDevices>";` so hibernation resumes from swap.
+
+   Then commit it.
 6. `cd ~/nix-config && make switch` (runs `sudo nixos-rebuild switch --flake .#work`), then reboot.
+7. Test `systemctl hibernate` once. Then in System Settings → Power Management, set the sleep mode to
+   **Standby, then hibernate**: Plasma handles the lid while you're logged in, so the config's lid setting only covers
+   the login screen.
