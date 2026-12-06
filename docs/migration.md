@@ -17,7 +17,7 @@ Architectural decisions with real trade-offs are in `docs/adr/`; this file holds
 | Nix implementation | Mainline Nix on both Machines. The Mac was bootstrapped with the Lix installer (nix-darwin's recommendation, for its uninstaller); nix-darwin then manages mainline Nix by default. |
 | Mac | nix-darwin + home-manager as a module. |
 | Work laptop | Reinstalled as NixOS (KDE Plasma) + home-manager as a module (ADR 0004, superseding the Fedora plan in ADR 0001). |
-| Repo | Normal git repo at `~/nix-config` on every Machine (Linked Dotfiles depend on that path, ADR 0003). |
+| Repo | Normal git repo at `~/nix-config` on every Machine (Linked Dotfiles depend on that path, ADR 0003). Public on GitHub (`berthoogsteyns/nix-config`, pushed 2026-12-06); synced Claude skills and the Codex project list are gitignored because they carry account IDs and local paths. |
 | Layout | Copied from n3rsti/nix-config, plus `darwinModules` (ADR 0002). No CI, sops, comin or remote builders. |
 | nixpkgs | One input: `nixpkgs-unstable`. |
 | Secrets | No sops. 1Password SSH agent + commit signing; untracked `~/.secrets.zsh` sourced if present. |
@@ -72,7 +72,6 @@ One-off actions outside the flake, done by hand during the switch:
 
 ## Still to do
 
-1. Push this repo to GitHub.
-2. Install NixOS on the work laptop (see README).
-3. Archive the old bare `dotfiles` repo.
-4. Switch Homebrew cleanup to `"zap"`.
+1. Install NixOS on the work laptop (see README).
+2. Archive the old bare `dotfiles` repo.
+3. Switch Homebrew cleanup to `"zap"`.
