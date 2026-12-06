@@ -5,3 +5,7 @@ dotfiles/opencode/superpowers
 dotfiles/opencode/package.json
 dotfiles/opencode/bun.lock
 dotfiles/agents/skills/.trash/
+# synced from the Claude account (account-specific IDs, some not redistributable) and rewritten on every sync
+dotfiles/agents/skills/synced/
+# Codex records every trusted project path here, which would publish local folder names
+dotfiles/codex/config.toml
