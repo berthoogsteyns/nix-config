@@ -8,6 +8,15 @@
     ];
   };
 
+  flake.nixosModules.base = {
+    imports = [
+      self.nixosModules.nix
+      self.nixosModules.home-manager
+      self.nixosModules.desktop
+      self.nixosModules.onepassword
+    ];
+  };
+
   flake.homeModules.base =
     { config, ... }:
     {

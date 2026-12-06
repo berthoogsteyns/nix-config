@@ -10,10 +10,9 @@ REBUILD := $(if $(shell command -v darwin-rebuild),darwin-rebuild,$(NIX_RUN) nix
 SWITCH := sudo $(REBUILD) switch --flake $(FLAKE)
 BUILD := $(REBUILD) build --flake $(FLAKE)
 else
-FLAKE := .\#berthoogsteyns@work
-REBUILD := $(if $(shell command -v home-manager),home-manager,$(NIX_RUN) home-manager/master --)
-SWITCH := $(REBUILD) switch -b backup --flake $(FLAKE)
-BUILD := $(REBUILD) build --flake $(FLAKE)
+FLAKE := .\#work
+SWITCH := sudo nixos-rebuild switch --flake $(FLAKE)
+BUILD := nixos-rebuild build --flake $(FLAKE)
 endif
 
 switch:

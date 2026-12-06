@@ -22,6 +22,9 @@
 
           programs.ssh.settings."*".IdentityAgent =
             ''"~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"'';
+
+          # the app was installed by hand; nixpkgs' ghostty doesn't build on darwin
+          programs.ghostty.package = null;
         };
 
         system.stateVersion = 6;

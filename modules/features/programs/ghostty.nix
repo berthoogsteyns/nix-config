@@ -2,8 +2,6 @@
   flake.homeModules.ghostty = {
     programs.ghostty = {
       enable = true;
-      # installed outside nix: the macOS app by hand, dnf on Fedora (nix GUI apps on non-NixOS hit GL issues)
-      package = null;
       systemd.enable = false;
       settings = {
         font-family = "CaskaydiaCove Nerd Font Mono";

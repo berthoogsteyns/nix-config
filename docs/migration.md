@@ -16,7 +16,7 @@ Architectural decisions with real trade-offs are in `docs/adr/`; this file holds
 | --- | --- |
 | Nix implementation | Mainline Nix on both Machines. The Mac was bootstrapped with the Lix installer (nix-darwin's recommendation, for its uninstaller); nix-darwin then manages mainline Nix by default. |
 | Mac | nix-darwin + home-manager as a module. |
-| Work laptop | Stays Fedora (KDE); standalone home-manager manages CLI tools and config only (ADR 0001). |
+| Work laptop | Reinstalled as NixOS (KDE Plasma) + home-manager as a module (ADR 0004, superseding the Fedora plan in ADR 0001). |
 | Repo | Normal git repo at `~/nix-config` on every Machine (Linked Dotfiles depend on that path, ADR 0003). |
 | Layout | Copied from n3rsti/nix-config, plus `darwinModules` (ADR 0002). No CI, sops, comin or remote builders. |
 | nixpkgs | One input: `nixpkgs-unstable`. |
@@ -26,7 +26,7 @@ Architectural decisions with real trade-offs are in `docs/adr/`; this file holds
 | macOS defaults | Not declared yet. |
 | Homebrew | GUI casks only, `cleanup = "none"` until the list is trusted, then `"zap"`. |
 | Unmanaged Mac apps | Ghostty, iTerm2, Rex, 1Password (hand-installed), plus amethyst/iTerm2/Rex settings. |
-| Fedora GUI apps | ghostty, 1Password, browsers and KDE stay on dnf/flatpak. |
+| Work laptop GUI apps | Plasma, ghostty, 1Password and Firefox are declared; any other app from Fedora must be added to the config. |
 
 ## Old → new
 
@@ -73,6 +73,6 @@ One-off actions outside the flake, done by hand during the switch:
 ## Still to do
 
 1. Push this repo to GitHub.
-2. Bootstrap Fedora (see README).
+2. Install NixOS on the work laptop (see README).
 3. Archive the old bare `dotfiles` repo.
 4. Switch Homebrew cleanup to `"zap"`.

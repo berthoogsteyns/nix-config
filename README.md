@@ -3,7 +3,7 @@
 One flake for both Machines (see `GLOSSARY.md`, `docs/adr/`, and `docs/migration.md` for how it replaced the old bare dotfiles repo):
 
 - `darwinConfigurations.mac`: nix-darwin + home-manager on the Mac
-- `homeConfigurations."berthoogsteyns@work"`: standalone home-manager on Fedora
+- `nixosConfigurations.work`: NixOS + home-manager on the work laptop
 
 Layout follows [n3rsti/nix-config](https://github.com/n3rsti/nix-config): every file in `modules/` is auto-imported;
 `features/` → `profiles/` → `homes/` + `hosts/`. Big app configs live in `dotfiles/` and are linked live,
@@ -31,13 +31,17 @@ make update   # bump flake.lock
    - delete unused configs: `~/.config/{aerospace,alacritty,wezterm,kitty,helix,yabai,skhd,karabiner,fish}`, `~/.hammerspoon`
 6. Once happy, set `homebrew.onActivation.cleanup = "zap"` in `modules/features/system/homebrew.nix`.
 
-## Bootstrap: Fedora (work)
+## Bootstrap: NixOS (work)
 
-1. Install mainline Nix: `curl -L https://nixos.org/nix/install | sh -s -- --daemon`, then open a new terminal
-   (standalone home-manager doesn't manage Nix itself, so the installer decides which Nix runs here)
-2. `git clone <this repo> ~/nix-config`
-3. `mv ~/.gitconfig ~/.gitconfig.old && mv ~/.zshrc ~/.zshrc.old && mv ~/.zshenv ~/.zshenv.old`
-4. `cd ~/nix-config && make switch`
-5. Optional cleanup of what nix replaced: `~/.local/share/zinit`, `~/.nvm`, `~/.atuin`, `~/.deno`, `~/.bun`, conda, jcode.
-
-GUI apps (ghostty, 1Password, browsers) and KDE stay on dnf/flatpak.
+1. Back up anything on the Fedora install that isn't in git; the disk gets wiped.
+2. Boot the NixOS graphical installer (KDE Plasma ISO), match the release to `system.stateVersion` in
+   `modules/hosts/work.nix`, and install with:
+   - user `berthoogsteyns` (the config expects that name; its password stays the one set here)
+   - full-disk encryption if work requires it
+   - whatever desktop the installer offers: the first switch replaces it with this config
+3. Note the keyboard layout, time zone and locale from `/etc/nixos/configuration.nix` and put any that differ from
+   the defaults into `modules/hosts/work.nix` (it sets `Europe/Brussels` and leaves the rest at NixOS defaults).
+4. `nix-shell -p git --run 'git clone <this repo> ~/nix-config'`
+5. `nixos-generate-config --show-hardware-config > ~/nix-config/modules/hosts/_work-hardware.nix`
+   (replaces the placeholder; includes the LUKS device if you encrypted), then commit it.
+6. `cd ~/nix-config && make switch` (runs `sudo nixos-rebuild switch --flake .#work`), then reboot.

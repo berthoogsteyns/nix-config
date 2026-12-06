@@ -11,4 +11,12 @@
       # nix-darwin's default already includes root
       nix.settings.trusted-users = [ config.system.primaryUser ];
     };
+
+  flake.nixosModules.nix = {
+    nix.settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    nix.settings.trusted-users = [ "@wheel" ];
+  };
 }
