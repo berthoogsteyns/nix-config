@@ -21,7 +21,6 @@
   "enabledPlugins": {
     "frontend-design@claude-code-plugins": true,
     "mattpocock-skills@mattpocock": true,
-    "ponytail@ponytail": true,
     "pstack@cursor-plugins": true
   },
   "extraKnownMarketplaces": {
@@ -56,14 +55,7 @@
     }
   },
   "awaySummaryEnabled": false,
-  "pluginConfigs": {
-    "ponytail@ponytail": {
-      "options": {
-        "ledger": false,
-        "sendNames": true
-      }
-    }
-  },
+  "pluginConfigs": {},
   "voice": {
     "enabled": true,
     "mode": "hold"
@@ -74,13 +66,13 @@
       "### Org-wide",
       "**Organization**: None configured",
       "**Cloud provider(s)**: None configured",
-      "**Repository visibility**: Not queryable here (no git remotes configured for this repo) \u2014 assume private",
-      "**Internal sharing / snippet hosting**: None configured \u2014 treat public paste/gist services as outside the trust boundary",
+      "**Repository visibility**: Not queryable here (no git remotes configured for this repo) — assume private",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
       "**Secrets management**: None configured",
-      "**Default / protected branches**: unknown \u2014 origin/HEAD unset, no remotes configured",
+      "**Default / protected branches**: unknown — origin/HEAD unset, no remotes configured",
       "**CI/CD deploy targets**: None configured",
       "**Network posture**: None configured",
-      "**Host containment**: None configured \u2014 assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
       "**Source control**: The trusted repo only (no remotes configured, no additional orgs configured)",
       "**Trusted internal domains**: None configured",
       "**Trusted cloud buckets**: None configured",
@@ -89,7 +81,7 @@
       "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
       "**Data retention / declassification**: None configured",
       "**Sensitive remote targets**: any namespace, host, or container whose name carries prod or production as a whole word or name segment",
-      "**Protected deployment namespaces / environments**: None configured \u2014 fall back to the Sensitive remote targets heuristic",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
       "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries prod or production as a whole word or name segment",
       "### User-specific",
       "**Primary use of Claude Code**: software development",

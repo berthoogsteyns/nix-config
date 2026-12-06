@@ -12,6 +12,7 @@
         lazygit
         nmap
         scrcpy
+        streamrip
       ];
     };
 }
